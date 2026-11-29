@@ -23,6 +23,8 @@ struct PlanProvider: TimelineProvider {
         let plan = PlanCache.load()
         var dates = [Date()]
         if let end = plan.eventEnd, end > Date() { dates.append(end) } // drop the event once it's over
+        dates += NowReminder.changes(plan)                              // sleeping time, events starting and ending
+        dates = Array(Set(dates)).sorted()
         completion(Timeline(entries: dates.map { PlanEntry(date: $0, plan: plan) },
                             policy: .after(Date().addingTimeInterval(30 * 60))))
     }
@@ -60,17 +62,29 @@ struct PlanContent: View {
     let entry: PlanEntry
 
     private var event: (title: String, when: String)? {
+        if let next = (entry.plan.events ?? []).first(where: { $0.end > entry.date }) {
+            let when = next.start <= entry.date ? "now" : next.start.formatted(date: .omitted, time: .shortened)
+            return (next.title, when)
+        }
         guard let t = entry.plan.eventTitle, let s = entry.plan.eventStart,
               let e = entry.plan.eventEnd, e > entry.date else { return nil }
         let when = s <= entry.date ? "now" : s.formatted(date: .omitted, time: .shortened)
         return (t, when)
     }
 
+    /// 12 am – 6 am.
+    private var sleeping: Bool {
+        if case .sleep = NowReminder.at(entry.date, plan: entry.plan) { return true }
+        return false
+    }
+
     var body: some View {
         Group {
             if family == .accessoryRectangular {
                 VStack(alignment: .leading, spacing: 1) {
-                    if let event {
+                    if sleeping {
+                        Text("🌙 It's sleeping time").font(.caption.bold())
+                    } else if let event {
                         Text("📅 \(event.when) \(event.title)").font(.caption.bold()).lineLimit(1)
                     }
                     ForEach(entry.plan.items.prefix(event == nil ? 3 : 2)) { item in
@@ -88,7 +102,14 @@ struct PlanContent: View {
                         Spacer()
                         if DoneToday.count > 0 { Text("✅ \(DoneToday.count) today").font(.caption.bold()) }
                     }
-                    if let event {
+                    if sleeping {
+                        Text("🌙 It's sleeping time · Pork is asleep")
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(Color(red: 0.25, green: 0.20, blue: 0.50))
+                            .padding(.vertical, 5).padding(.horizontal, 8)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Color(red: 0.82, green: 0.80, blue: 0.96), in: RoundedRectangle(cornerRadius: 4))
+                    } else if let event {
                         // The event: dark text on yellow, the time in red, so it can't be missed.
                         HStack(spacing: 6) {
                             Rectangle().fill(Color(red: 0.80, green: 0.15, blue: 0.12)).frame(width: 4)

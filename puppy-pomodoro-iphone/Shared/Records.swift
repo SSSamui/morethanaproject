@@ -29,10 +29,18 @@ struct PlanCache: Codable {
         var title: String
         var tag: String
     }
+    struct Event: Codable, Hashable {
+        var title: String
+        var start: Date
+        var end: Date
+        var location: String?
+    }
     var items: [Item] = []
     var eventTitle: String?
     var eventStart: Date?
     var eventEnd: Date?
+    var events: [Event]?    // timed events in the next 24 hours
+    var today: [Item]?      // to-dos for today (overdue, due today, routine)
 
     static func load() -> PlanCache {
         guard let data = PorkStore.defaults.data(forKey: "planCache"),

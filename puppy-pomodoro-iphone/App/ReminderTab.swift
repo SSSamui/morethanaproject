@@ -10,9 +10,8 @@ struct ReminderTab: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 14) {
-                if let event = todos.event {
-                    BigEventNote(event: event)
-                }
+                // Sleeping time after 12 am, the activity to go to, or today's tasks.
+                NowReminderCard()
                 HStack(spacing: 10) {
                     Button { model.showDump = true } label: {
                         Label("Tell Pork…", systemImage: "bubble.left.and.text.bubble.right")

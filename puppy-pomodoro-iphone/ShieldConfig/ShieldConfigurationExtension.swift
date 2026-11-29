@@ -1,5 +1,6 @@
 // What you see when you open an app Pork is holding:
-// - the unlock check: "Pork wants to hear from you" (write or take a photo);
+// - the unlock check: the big reminder (sleeping time / the activity you need
+//   to go to / today's tasks), then "write or take a photo";
 // - during a focus session: the focus clock's screen (the iPhone version of
 //   being sent back to Pork's page).
 
@@ -74,12 +75,26 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
             }
         }
 
-        // The unlock check.
+        // The unlock check, with the big reminder on top: sleeping time, the
+        // activity you need to go to, or today's tasks.
         let level = Gate.settings.level
         let tapped = Gate.startedAt.map { now.timeIntervalSince($0) < 10 * 60 } ?? false
-        return shield("PorkWait", "Hi! Pork wants to hear from you 🐾",
-                      DiaryLevel.ask(level) + " It goes in your diary, then \(name) opens."
-                        + (tapped ? "\n\nTap the notification at the top of the screen to write." : ""),
-                      tapped ? "✏️ Send the notification again" : "✏️ Write to Pork", green, "Not now")
+        let reminder = NowReminder.at(now)
+        let ask = DiaryLevel.ask(level) + " Then \(name) opens."
+            + (tapped ? "\n\nTap the notification at the top of the screen to write." : "")
+        let image: String
+        var color = green
+        switch reminder {
+        case .sleep:
+            image = "PorkSleep"
+            color = UIColor(red: 0.29, green: 0.25, blue: 0.47, alpha: 1)
+        case .event: image = "PorkDoor"
+        default: image = "PorkWait"
+        }
+        return shield(image, NowReminder.headline(reminder),
+                      NowReminder.details(reminder) + "\n\n" + ask,
+                      tapped ? "✏️ Send the notification again" : "✏️ Write to Pork",
+                      color,
+                      "Not now")
     }
 }

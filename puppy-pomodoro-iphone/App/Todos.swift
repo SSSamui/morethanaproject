@@ -203,6 +203,17 @@ enum Todos {
                             location: $0.location?.isEmpty == false ? $0.location : nil) }
     }
 
+    /// Timed events on now or starting in the next 24 hours, in order.
+    static func currentAndUpcoming(now: Date = Date()) -> [NowEvent] {
+        guard hasCalendar else { return [] }
+        let store = EKEventStore()
+        return store.events(matching: store.predicateForEvents(withStart: now.addingTimeInterval(-12 * 3600), end: now.addingTimeInterval(24 * 3600), calendars: nil))
+            .filter { !$0.isAllDay && $0.endDate > now }
+            .sorted { $0.startDate < $1.startDate }
+            .map { NowEvent(title: $0.title ?? "Event", start: $0.startDate, end: $0.endDate, allDay: false,
+                            location: $0.location?.isEmpty == false ? $0.location : nil) }
+    }
+
     /// Timed events in the next 2 days, in order (for the 15-minute reminders).
     static func upcomingEvents(now: Date = Date(), hours: Double = 48) -> [NowEvent] {
         guard hasCalendar else { return [] }
@@ -266,6 +277,14 @@ extension Todos {
             cache.eventTitle = e.title
             cache.eventStart = e.start
             cache.eventEnd = e.end
+        }
+        // For the big reminder on Pork's screen, the diary box and the widgets
+        // (they can't read Calendar or Reminders themselves).
+        cache.events = currentAndUpcoming().prefix(10).map {
+            PlanCache.Event(title: $0.title, start: $0.start, end: $0.end, location: $0.location)
+        }
+        cache.today = snap.today.prefix(6).map { item in
+            PlanCache.Item(id: item.id, title: item.title, tag: item.overdue() ? "⚠️ late" : item.routine ? "🔁" : "today")
         }
         cache.save()
         WidgetCenter.shared.reloadAllTimelines()

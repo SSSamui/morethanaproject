@@ -71,6 +71,8 @@ struct WriteView: View {
                             .font(.subheadline).foregroundStyle(.secondary)
                     }
                 }
+                // The big reminder: sleeping time, the activity to go to, or today's tasks.
+                NowReminderCard(compact: true)
                 Text(prompt).font(.title3.weight(.semibold))
 
                 Text(level == 3 ? "How do you feel?" : "Tap one to start, or just write:")
