@@ -3,6 +3,7 @@
 // - 12 am to 6 am: "🌙 It's sleeping time";
 // - an activity on now or starting within the hour: the activity, where, and
 //   how long until it starts (you also get a notification 15 minutes before);
+// - after a hard moment (Rising, Peak, Coming down, Drained): rest, no tasks;
 // - otherwise: today's tasks.
 
 import Foundation
@@ -12,6 +13,7 @@ enum NowReminder {
         case sleep
         case event(PlanCache.Event, minutesUntil: Int?)   // nil: on now
         case tasks([PlanCache.Item])
+        case rest              // after a hard moment: no tasks for a while
         case nothing
     }
 
@@ -29,6 +31,7 @@ enum NowReminder {
             let mins = e.start > now ? Int(ceil(e.start.timeIntervalSince(now) / 60)) : nil
             return .event(e, minutesUntil: mins)
         }
+        if let rest = Gate.restUntil, rest > now { return .rest }
         let tasks = plan.today ?? Array(plan.items.prefix(3))
         return tasks.isEmpty ? .nothing : .tasks(tasks)
     }
@@ -41,6 +44,7 @@ enum NowReminder {
         case .event(let e, let mins):
             return mins.map { "📅 \(e.title) in \($0) min" } ?? "📅 Now: \(e.title)"
         case .tasks(let items): return "📝 Today: \(items.count) thing\(items.count == 1 ? "" : "s") to do"
+        case .rest: return "🛋️ Rest time"
         case .nothing: return "🐾 Nothing waiting today"
         }
     }
@@ -55,6 +59,8 @@ enum NowReminder {
             return e.location.map { "\(time) · 📍 \($0)" } ?? time
         case .tasks(let items):
             return items.prefix(4).map { "• " + $0.title + ($0.tag.contains("late") ? " (late)" : "") }.joined(separator: "\n")
+        case .rest:
+            return "No tasks for now. Water, something to eat, lie down. Pork is with you 🐾"
         case .nothing:
             return "Pork is proud of you."
         }

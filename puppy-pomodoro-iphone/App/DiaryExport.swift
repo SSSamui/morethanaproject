@@ -50,8 +50,9 @@ enum DiaryExport {
                 out += "- \(time) — ⏭ skipped\n"
             case .text, .photo:
                 var line = "- \(time) — "
+                if let stage = e.stage { line += "\(stage.dot) \(stage.name) · " }
                 if let mood = e.mood { line += "\(mood) · " }
-                line += e.text.isEmpty ? "📷" : e.text.replacingOccurrences(of: "\n", with: " ")
+                line += e.text.isEmpty ? (e.photo != nil ? "📷" : "") : e.text.replacingOccurrences(of: "\n", with: " ")
                 if let q = e.prompt { line += "  _(\(q))_" }
                 out += line + "\n"
                 if let photo = e.photo { out += "  ![photo](Photos/\(photo.replacingOccurrences(of: " ", with: "%20")))\n" }

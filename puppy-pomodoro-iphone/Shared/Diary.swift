@@ -17,6 +17,76 @@ struct DiaryEntry: Codable, Identifiable, Hashable {
     var photo: String?           // file name in the diary's Photos folder
     var prompt: String?          // the question Pork asked
     var level = 1
+    var stage: Stage?            // where you were on the curve
+}
+
+/// Where you are on the curve (calm → trigger → rising → peak → coming down
+/// → drained → recovery). Pork asks less the higher you are.
+enum Stage: String, Codable, CaseIterable, Identifiable {
+    case calm, trigger, rising, peak, comingDown, drained, recovery
+    var id: String { rawValue }
+
+    var name: String {
+        switch self {
+        case .calm: return "Calm"
+        case .trigger: return "Trigger"
+        case .rising: return "Rising"
+        case .peak: return "Peak"
+        case .comingDown: return "Coming down"
+        case .drained: return "Drained"
+        case .recovery: return "Recovery"
+        }
+    }
+
+    var dot: String {
+        switch self {
+        case .calm: return "🟢"
+        case .trigger: return "🟡"
+        case .rising: return "🟠"
+        case .peak: return "🔴"
+        case .comingDown: return "🔵"
+        case .drained: return "⚪"
+        case .recovery: return "🌱"
+        }
+    }
+
+    /// Where the point sits on the curve (x: 0…1 left to right, y: −0.35…1 up).
+    var point: (x: Double, y: Double) {
+        switch self {
+        case .calm: return (0.05, 0)
+        case .trigger: return (0.24, 0.10)
+        case .rising: return (0.37, 0.58)
+        case .peak: return (0.48, 1)
+        case .comingDown: return (0.60, 0.42)
+        case .drained: return (0.76, -0.32)
+        case .recovery: return (0.95, 0)
+        }
+    }
+
+    /// Too much to write now: no sentence needed, no tasks shown for a while.
+    var isHard: Bool { self == .rising || self == .peak || self == .comingDown || self == .drained }
+
+    /// What Pork says back.
+    var pork: String {
+        switch self {
+        case .calm: return "Nice. Pork is happy and calm too 🐾"
+        case .trigger: return "Something bugged you. Name it in a few words: it helps. 💧 Water, 🚶 a 1-minute walk, or 🐾 breathing with Pork can help too."
+        case .rising: return "No writing needed. Breathe with Pork for a minute."
+        case .peak: return "Pork is here 🐾 Nothing to do. Pork won't ask again for 30 minutes."
+        case .comingDown: return "You're coming down. Good. No tasks for now."
+        case .drained: return "It's okay to rest. Water, something to eat, lie down. No tasks for an hour."
+        case .recovery: return "Welcome back 🐾 When you're ready: what started it, and what helped?"
+        }
+    }
+
+    /// The question when you're calm enough to write.
+    var prompt: String? {
+        switch self {
+        case .trigger: return "What just happened?"
+        case .recovery: return "What started it? What helped?"
+        default: return nil
+        }
+    }
 }
 
 struct DiaryDay: Identifiable, Hashable {

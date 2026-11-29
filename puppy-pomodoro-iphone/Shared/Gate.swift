@@ -98,7 +98,7 @@ enum Gate {
 
     /// Pork is asking now: the next app you open shows his screen.
     static func isAsking(_ now: Date = Date()) -> Bool {
-        settings.on && ScreenTime.isOn && !skippedToday && !isOpen(now)
+        settings.on && ScreenTime.isOn && !skippedToday && !isOpen(now) && (quietUntil ?? .distantPast) <= now
     }
 
     /// Put Pork's screen up (or take it down) to match the moment.
@@ -110,9 +110,21 @@ enum Gate {
         }
     }
 
+    /// No tasks on the reminder until then (after Rising, Peak, Coming down or Drained).
+    static var restUntil: Date? {
+        get { d.object(forKey: "restUntil") as? Date }
+        set { d.set(newValue, forKey: "restUntil") }
+    }
+
+    /// At the Peak: no check at all until then (not even after a lock).
+    static var quietUntil: Date? {
+        get { d.object(forKey: "gateQuietUntil") as? Date }
+        set { d.set(newValue, forKey: "gateQuietUntil") }
+    }
+
     /// You wrote (or tapped "Not now"): apps open, and the backup check is set.
-    static func open(_ now: Date = Date()) {
-        let until = now.addingTimeInterval(TimeInterval(settings.backupMin * 60))
+    static func open(_ now: Date = Date(), minutes: Int? = nil) {
+        let until = now.addingTimeInterval(TimeInterval(max(15, minutes ?? settings.backupMin) * 60))
         openUntil = until
         startedAt = nil
         store.clearAllSettings()
@@ -127,6 +139,7 @@ enum Gate {
 
     /// Ask again from now on (the phone was locked, or the backup time ran out).
     static func arm(_ now: Date = Date()) {
+        if let quiet = quietUntil, quiet > now { return } // the Peak's quiet 30 minutes; the backup brings it back
         openUntil = nil
         DeviceActivityCenter().stopMonitoring([backupActivity])
         apply(now)

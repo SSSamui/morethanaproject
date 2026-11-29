@@ -31,6 +31,7 @@ struct NowReminderCard: View {
         switch kind {
         case .sleep: return Color(red: 0.82, green: 0.80, blue: 0.96)            // lavender
         case .event: return Color(red: 1, green: 0.88, blue: 0.35)               // strong yellow
+        case .rest: return Color(red: 0.80, green: 0.92, blue: 0.96)            // soft blue
         case .tasks, .nothing: return NoteColor.today                            // sticky-note yellow
         }
     }
@@ -39,6 +40,7 @@ struct NowReminderCard: View {
         switch kind {
         case .sleep: return Color(red: 0.25, green: 0.20, blue: 0.50)
         case .event: return Color(red: 0.80, green: 0.15, blue: 0.12)
+        case .rest: return Color(red: 0.12, green: 0.32, blue: 0.45)
         case .tasks, .nothing: return Color(red: 0.13, green: 0.10, blue: 0.08)
         }
     }

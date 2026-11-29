@@ -2,7 +2,7 @@
 
 Pork, a fluffy white dog with gray ears and a navy harness, helps you see your day: what to do, where to be, where your time goes, and what's on your mind.
 
-**Version 6.3.0** · needs iOS 17 or newer, a Mac with Xcode 16 or newer, and a paid Apple Developer account (for Screen Time). Every version is also saved as its own zip in [`../puppy-pomodoro-iphone-versions`](../puppy-pomodoro-iphone-versions).
+**Version 6.4.0** · needs iOS 17 or newer, a Mac with Xcode 16 or newer, and a paid Apple Developer account (for Screen Time). Every version is also saved as its own zip in [`../puppy-pomodoro-iphone-versions`](../puppy-pomodoro-iphone-versions).
 
 ## The big reminder when you pick up the phone
 
@@ -10,6 +10,16 @@ Every time you pick up the phone and open an app, Pork's screen shows one big re
 - **12 am – 6 am: 🌙 It's sleeping time** (*"Pork is asleep 💤 Put the phone down and go to bed."*).
 - **An activity on now or within the hour: 📅 Office hour in 12 min**, with the time and 📍 place. You also get a notification **15 minutes before** each activity.
 - **Otherwise: 📝 Today: 3 things to do**, with the list.
+
+## Where am I on the curve?
+
+At the top of the diary box is a simple curve: 🟢 Calm → 🟡 Trigger → 🟠 Rising → 🔴 Peak → 🔵 Coming down → ⚪ Drained → 🌱 Recovery. Tap where you are (or skip it). Pork asks less the higher you are:
+- 🟢 **Calm**: the normal question. 🟡 **Trigger**: *"What just happened?"* (name it in a few words; water, a 1-minute walk or breathing help). 🌱 **Recovery**: *"What started it? What helped?"*
+- 🟠 **Rising**: no writing; breathe with Pork for a minute (in 4, out 6), then **Done**.
+- 🔴 **Peak**: nothing to do: **Let me through**, and Pork doesn't ask again for 30 minutes.
+- 🔵 **Coming down** and ⚪ **Drained**: one tap, *"It's okay to rest"*.
+- After 🟠 🔴 🔵 ⚪ the big reminder shows **🛋️ Rest time** instead of tasks for an hour (activities still show).
+- The diary shows each entry's dot, and *"Your curve this week: 🟢 12 🟡 3 🔴 1"*.
 
 ## The four tabs
 
@@ -50,8 +60,8 @@ The morning promise (play-time target), bedtime and sleep countdowns, the sleep 
 ## Install on your iPhone (step by step)
 
 ### 1. Get the code on your Mac
-1. Open [`puppy-pomodoro-iphone-versions`](../puppy-pomodoro-iphone-versions) on GitHub, click `puppy-pomodoro-iphone-v6.3.0.zip`, then **Download raw file** (the ⬇ button).
-2. Double-click the zip in Downloads. You get a folder **puppy-pomodoro-iphone-v6.3.0**.
+1. Open [`puppy-pomodoro-iphone-versions`](../puppy-pomodoro-iphone-versions) on GitHub, click `puppy-pomodoro-iphone-v6.4.0.zip`, then **Download raw file** (the ⬇ button).
+2. Double-click the zip in Downloads. You get a folder **puppy-pomodoro-iphone-v6.4.0**.
 
 ### 2. Open it and pick your team
 1. Double-click **PuppyPomodoro.xcodeproj** in that folder.

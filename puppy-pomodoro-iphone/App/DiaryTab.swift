@@ -102,6 +102,13 @@ struct DiaryTab: View {
                         Text("This week: \(week.count) pick-ups · most around \(hourText(busiest))")
                             .font(.subheadline)
                     }
+                    let stages = Stage.allCases.compactMap { st -> String? in
+                        let n = week.filter { $0.stage == st }.count
+                        return n > 0 ? "\(st.dot) \(n)" : nil
+                    }
+                    if !stages.isEmpty {
+                        Text("Your curve this week: " + stages.joined(separator: "  ")).font(.subheadline)
+                    }
                     if written == 0 {
                         Text("Welcome back 🐾 Pork missed you.").font(.subheadline)
                     }
@@ -187,6 +194,7 @@ struct DiaryDayCard: View {
                         case .skip:
                             Text("⏭ skipped").font(.subheadline).foregroundStyle(.secondary)
                         case .text, .photo:
+                            if let stage = e.stage { Text("\(stage.dot) \(stage.name)").font(.caption.bold()) }
                             if let mood = e.mood { Text(mood).font(.caption.bold()) }
                             if !e.text.isEmpty { Text(e.text).font(.body) }
                             if let name = e.photo, let img = UIImage(contentsOfFile: Diary.photoURL(name).path) {

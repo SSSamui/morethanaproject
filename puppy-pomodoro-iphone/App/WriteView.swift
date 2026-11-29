@@ -13,6 +13,7 @@ struct WriteView: View {
 
     @State private var text = ""
     @State private var mood: String?
+    @State private var stage: Stage?
     @State private var photo: UIImage?
     @State private var showCamera = false
     @State private var savedAt: Date?
@@ -25,6 +26,7 @@ struct WriteView: View {
     private var level: Int { Gate.settings.level }
     private var started: Date { Gate.startedAt ?? appeared }
     private var canSave: Bool {
+        if stage?.isHard == true { return true }     // too much to write: one tap is enough
         if level == 1 && photo != nil { return true }
         if level == 3 && mood == nil { return false }
         return DiaryLevel.isEnough(text, level: level)
@@ -71,9 +73,42 @@ struct WriteView: View {
                             .font(.subheadline).foregroundStyle(.secondary)
                     }
                 }
+                // Where am I on the curve? Pork asks less the higher you are.
+                StageGraph(selected: $stage)
+                if let stage {
+                    Text(stage.pork).font(.subheadline.weight(.semibold))
+                }
+                if let stage, stage.isHard {
+                    hardMoment(stage)
+                } else {
+                    writing
+                }
+            }
+            .padding(20)
+            .foregroundStyle(Color(red: 0.13, green: 0.10, blue: 0.08))
+        }
+    }
+
+    /// Rising, Peak, Coming down, Drained: no writing, no tasks. One tap.
+    private func hardMoment(_ stage: Stage) -> some View {
+        VStack(spacing: 14) {
+            if stage == .rising { BreatheWithPork() }
+            Button { save() } label: {
+                Text(stage == .peak ? "Let me through 🐾" : "Done 🐾")
+                    .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
+            }
+            .buttonStyle(.borderedProminent).tint(.porkFocus).controlSize(.large)
+            Text("Saved in your diary with the time, so you can see the pattern later.")
+                .font(.footnote).foregroundStyle(.secondary)
+        }
+    }
+
+    /// Calm, Trigger, Recovery (or nothing picked): the reminder and the sentence.
+    private var writing: some View {
+        VStack(alignment: .leading, spacing: 14) {
                 // The big reminder: sleeping time, the activity to go to, or today's tasks.
                 NowReminderCard(compact: true)
-                Text(prompt).font(.title3.weight(.semibold))
+                Text(stage?.prompt ?? prompt).font(.title3.weight(.semibold))
 
                 Text(level == 3 ? "How do you feel?" : "Tap one to start, or just write:")
                     .font(.subheadline.weight(.semibold))
@@ -149,9 +184,6 @@ struct WriteView: View {
 
                 Text("Anything counts. It goes in your diary with the time.")
                     .font(.footnote).foregroundStyle(.secondary)
-            }
-            .padding(20)
-            .foregroundStyle(Color(red: 0.13, green: 0.10, blue: 0.08))
         }
     }
 
@@ -188,12 +220,20 @@ struct WriteView: View {
         let now = Date()
         var entry = DiaryEntry(started: started, saved: now, kind: photo == nil ? .text : .photo,
                                text: text.trimmingCharacters(in: .whitespacesAndNewlines),
-                               mood: mood, prompt: prompt, level: level)
+                               mood: mood, prompt: stage?.prompt ?? prompt, level: level, stage: stage)
         if let photo, let jpeg = photo.shrunk(to: 1600).jpegData(compressionQuality: 0.75) {
             entry.photo = Diary.savePhoto(jpeg, at: started)
         }
+        if stage?.isHard == true {
+            entry.kind = .text
+            entry.photo = nil
+            Gate.restUntil = now.addingTimeInterval(60 * 60)        // no tasks for an hour
+        }
         Diary.add(entry)
-        if Gate.settings.on { Gate.open(now) } else { Gate.startedAt = nil }
+        if stage == .peak {
+            Gate.quietUntil = now.addingTimeInterval(30 * 60)       // Pork doesn't ask for 30 minutes
+        }
+        if Gate.settings.on { Gate.open(now, minutes: stage == .peak ? 30 : nil) } else { Gate.startedAt = nil }
         model.gatePassed()
         typing = false
         withAnimation { savedAt = now }
