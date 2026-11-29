@@ -16,6 +16,7 @@ struct PuppyPomodoroApp: App {
                 .environmentObject(model)
                 .onOpenURL { url in
                     if url.host == "dump" { model.showDump = true }
+                    if url.host == "tracker" { UserDefaults.standard.set("tracker", forKey: "tab6") }
                     if url.host == "write" {
                         Gate.noteStart()
                         model.showWrite = true

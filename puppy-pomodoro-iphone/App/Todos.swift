@@ -203,6 +203,17 @@ enum Todos {
                             location: $0.location?.isEmpty == false ? $0.location : nil) }
     }
 
+    /// Timed events in the next 2 days, in order (for the 15-minute reminders).
+    static func upcomingEvents(now: Date = Date(), hours: Double = 48) -> [NowEvent] {
+        guard hasCalendar else { return [] }
+        let store = EKEventStore()
+        return store.events(matching: store.predicateForEvents(withStart: now, end: now.addingTimeInterval(hours * 3600), calendars: nil))
+            .filter { !$0.isAllDay && $0.startDate > now }
+            .sorted { $0.startDate < $1.startDate }
+            .map { NowEvent(title: $0.title ?? "Event", start: $0.startDate, end: $0.endDate, allDay: false,
+                            location: $0.location?.isEmpty == false ? $0.location : nil) }
+    }
+
     /// The next timed event today (for the plan widget).
     static func nextEvent(now: Date = Date()) -> NowEvent? {
         guard hasCalendar else { return nil }
@@ -275,7 +286,8 @@ final class TodoStore: ObservableObject {
         needsAccess = !Todos.hasAccess
         event = Todos.currentEvent()
         dayEvents = Todos.todayEvents()
-        Alerts.scheduleEvents(dayEvents.filter { !$0.allDay }.map { (title: $0.title, start: $0.start, location: $0.location) })
+        // 15 minutes before each event, today and tomorrow (refreshed every time Pork opens).
+        Alerts.scheduleEvents(Todos.upcomingEvents().map { (title: $0.title, start: $0.start, location: $0.location) })
         guard !needsAccess else { return }
         snapshot = await Todos.load(PorkStore.load().settings)
         // for the plan widget (it can't read Reminders)

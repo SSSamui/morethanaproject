@@ -60,6 +60,7 @@ final class AppModel: ObservableObject {
     func gatePassed() {
         Alerts.clearWriteTap()
         diaryTick += 1
+        WidgetCenter.shared.reloadAllTimelines() // Pork's tracker widget: one more pick-up
         LockWatcher.shared.update(state)
         Task { await DiaryExport.write() }
     }

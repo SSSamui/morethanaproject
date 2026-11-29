@@ -2,12 +2,12 @@
 
 Pork, a fluffy white dog with gray ears and a navy harness, helps you see your day: what to do, where to be, where your time goes, and what's on your mind.
 
-**Version 6.1.0** · needs iOS 17 or newer, a Mac with Xcode 16 or newer, and a paid Apple Developer account (for Screen Time). Every version is also saved as its own zip in [`../puppy-pomodoro-iphone-versions`](../puppy-pomodoro-iphone-versions).
+**Version 6.2.0** · needs iOS 17 or newer, a Mac with Xcode 16 or newer, and a paid Apple Developer account (for Screen Time). Every version is also saved as its own zip in [`../puppy-pomodoro-iphone-versions`](../puppy-pomodoro-iphone-versions).
 
-## The three tabs
+## The four tabs
 
 ### 📝 Reminder
-- **Where you should be**: the Calendar event on now (or starting within 15 minutes) as a big yellow sticky note at the top, and **📅 today's calendar** (past events faded, the one on now highlighted). Pork reminds you **15 minutes before** each event.
+- **Where you should be**: the Calendar event on now (or starting within 15 minutes) as a big yellow sticky note at the top, and **📅 today's calendar** (past events faded, the one on now highlighted). Pork reminds you **15 minutes before** each event, today and tomorrow (the list is refreshed every time Pork opens).
 - **What to do**: sticky notes from Apple Reminders. The **school 2026 fall** list shows for the next 7 days (one color per day, plus anything overdue); the **routine** list shows for today only. Tap ✓ to tick one off (Pork jumps for joy) or **▶︎ Focus** to count focus time on it.
 - **📅 Big picture**: everything due in the next 3 weeks as bars. Add how many days a task needs to its title (*Lab report ~3d*) and it shows up in Today when it's time to start.
 - **💭 Tell Pork…**: get a thought out of your head in 2 seconds (also a Lock Screen widget and "Hey Siri, tell Pork"). It goes to your Reminders **Inbox** list; sort it later with 📚 / 🔁.
@@ -34,8 +34,8 @@ Pork, a fluffy white dog with gray ears and a navy harness, helps you see your d
 - **Levels** (Settings → What Pork asks): 1 a photo or one sentence (now) → 2 one sentence → 3 how you feel + one sentence → 4 a short paragraph. You choose when; after 7 days in a row Pork only suggests the next level. Going back is one tap.
 - **Where it's saved**: inside the app, and a readable copy in the **Files** app: one file per day (`2026-11-26.md`) and a Photos folder, in **On My iPhone → Puppy Pomodoro → Pork Diary**. Turn on iCloud for the app (optional, below) and the copy goes to **iCloud Drive → Pork Diary** instead, where it survives deleting the app and shows on your Mac.
 
-### ⏱ Focus clock (kept for the Mac, later)
-The pomodoro clock with Pork, treats and the treat jar opens from the **⏱** button at the top left. While a focus session runs, a bar with the clock shows at the bottom of every tab, and (only then) every app except your focus apps shows Pork's screen and Safari only opens focus sites. It will be linked with the Safari extension in a later version.
+### 🎯 Focus
+Its own tab: Pork's focus clock, big, with Pork's room and the treat jar. Press **▶ Start focus**: until the goal, only your focus apps open and Safari only opens focus sites (nothing is limited outside a session). **▶︎ Focus** on a sticky note jumps here and counts the time for that to-do. While a session runs, a big colored bar with the clock shows at the bottom of the other tabs (tap it to come back). It will be linked with the Safari extension later.
 
 ## What's gone in 6.0
 The morning promise (play-time target), bedtime and sleep countdowns, the sleep guess, the late-night block, the paw prints and paw screen, "15 more minutes", the fun list, Pork's distraction check-ins and the Shortcuts automations they needed. Version 6 takes down anything they left behind (blocks, schedules, repeating notifications) the first time it opens. **Delete your old Pork automations in Shortcuts** (Automation tab: the ones running *Pork: distraction app opened*, *Pork: focus app opened*, *Pork: to-dos left?*, *Show Pork's check-in*); they no longer exist.
@@ -43,8 +43,8 @@ The morning promise (play-time target), bedtime and sleep countdowns, the sleep 
 ## Install on your iPhone (step by step)
 
 ### 1. Get the code on your Mac
-1. Open [`puppy-pomodoro-iphone-versions`](../puppy-pomodoro-iphone-versions) on GitHub, click `puppy-pomodoro-iphone-v6.1.0.zip`, then **Download raw file** (the ⬇ button).
-2. Double-click the zip in Downloads. You get a folder **puppy-pomodoro-iphone-v6.1.0**.
+1. Open [`puppy-pomodoro-iphone-versions`](../puppy-pomodoro-iphone-versions) on GitHub, click `puppy-pomodoro-iphone-v6.2.0.zip`, then **Download raw file** (the ⬇ button).
+2. Double-click the zip in Downloads. You get a folder **puppy-pomodoro-iphone-v6.2.0**.
 
 ### 2. Open it and pick your team
 1. Double-click **PuppyPomodoro.xcodeproj** in that folder.
@@ -72,7 +72,7 @@ The check starts after the next time you lock the phone.
 
 ### 6. Widgets
 - **Lock Screen**: touch and hold the Lock Screen → **Customize** → **Lock Screen** → tap the area under the clock → **Puppy Pomodoro** → **Pork's question** (tap it to answer) and **Pork's plan** (next event + to-dos). Add **💭 Tell Pork** too if you like.
-- **Home Screen**: touch and hold → **Edit** → **Add Widget** → **Puppy Pomodoro**.
+- **Home Screen**: touch and hold → **Edit** → **Add Widget** → **Puppy Pomodoro**. Add as many as you like, for example **Pork's plan** (reminders: next event + to-dos) next to **Pork's tracker** (pick-ups today, written / skipped, diary days, project time). Widgets can't show Screen Time's minutes per app (Apple only shows those inside the app), so tapping Pork's tracker opens the Tracker tab.
 - Your installed app keeps working for 1 year with the paid account; then press ▶ in Xcode again.
 
 ## Settings

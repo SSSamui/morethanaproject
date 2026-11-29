@@ -1,8 +1,8 @@
-// The main screen: three tabs.
+// The main screen: four tabs.
 // - 📝 Reminder: the event you should be at, sticky notes from Reminders.
 // - ⏱ Tracker: your time in each app today.
 // - 📔 Diary: what you wrote each time you picked up the phone.
-// The focus clock (for later, with the Mac) opens from the ⏱ button.
+// - 🎯 Focus: Pork's focus clock (only focus apps while it runs).
 
 import SwiftUI
 
@@ -23,12 +23,14 @@ struct ContentView: View {
             page("📔 Diary") { DiaryTab() }
                 .tabItem { Label("Diary", systemImage: "book.closed.fill") }
                 .tag("diary")
+            page("🎯 Focus with Pork", focusBar: false) { FocusPage() }
+                .tabItem { Label("Focus", systemImage: "target") }
+                .tag("focus")
         }
         .tint(.porkFocus)
         .task { await todos.refresh() }
         .sheet(isPresented: $showSettings) { SettingsView().environmentObject(model) }
         .sheet(isPresented: $model.showDump) { BrainDumpSheet(todos: todos).environmentObject(model) }
-        .sheet(isPresented: $model.showFocus) { FocusSheet().environmentObject(model) }
         .fullScreenCover(isPresented: $model.showWrite) { WriteView().environmentObject(model) }
         .overlay {
             if model.celebrating { Celebration() }
@@ -45,19 +47,22 @@ struct ContentView: View {
             }
         }
         .animation(.spring, value: model.toast)
+        // "▶︎ Focus" on a sticky note, or a tap on the focus bar: go to the Focus tab.
+        .onChange(of: model.showFocus) { _, on in
+            if on {
+                tab = "focus"
+                model.showFocus = false
+            }
+        }
     }
 
-    private func page<C: View>(_ title: String, @ViewBuilder _ content: () -> C) -> some View {
+    private func page<C: View>(_ title: String, focusBar: Bool = true, @ViewBuilder _ content: () -> C) -> some View {
         NavigationStack {
             content()
-                .safeAreaInset(edge: .bottom) { FocusBar() }
+                .safeAreaInset(edge: .bottom) { if focusBar { FocusBar() } }
                 .navigationTitle(title)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button { model.showFocus = true } label: { Image(systemName: "timer") }
-                            .accessibilityLabel("Focus clock")
-                    }
                     ToolbarItem(placement: .topBarTrailing) {
                         Button { showSettings = true } label: { Image(systemName: "gearshape") }
                             .accessibilityLabel("Settings")
@@ -78,12 +83,13 @@ struct FocusBar: View {
                 let m = PorkMoment(s, at: ctx.date)
                 Button { model.showFocus = true } label: {
                     HStack {
-                        Image(m.porkImage).resizable().scaledToFit().frame(width: 40, height: 30)
-                        Text(m.label).font(.subheadline.bold())
+                        Image(m.porkImage).resizable().scaledToFit().frame(width: 52, height: 40)
+                        Text("🎯 " + m.label).font(.headline)
                         Spacer()
-                        Text(PorkClock.display(s, ctx.date)).font(.headline.monospacedDigit())
+                        Text(PorkClock.display(s, ctx.date))
+                            .font(.system(.title, design: .rounded).weight(.heavy).monospacedDigit())
                     }
-                    .padding(.horizontal, 14).padding(.vertical, 8)
+                    .padding(.horizontal, 16).padding(.vertical, 10)
                     .foregroundStyle(.white)
                     .background(m.color, in: Capsule())
                     .padding(.horizontal, 16).padding(.bottom, 6)
@@ -94,27 +100,29 @@ struct FocusBar: View {
     }
 }
 
-/// The focus clock with Pork, and the treat jar.
-struct FocusSheet: View {
+/// The Focus tab: Pork's focus clock, big, and the treat jar.
+struct FocusPage: View {
     @EnvironmentObject private var model: AppModel
-    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 14) {
-                    TimelineView(.periodic(from: .now, by: 0.25)) { context in
-                        PorkScreen(now: context.date)
+        ScrollView {
+            VStack(spacing: 14) {
+                if model.state.phase == .idle {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("🎯 Focus with Pork").font(.title2.bold())
+                        Text("Press ▶ Start focus. Until the goal, only your focus apps open and Safari only opens focus sites. Nothing is limited outside a focus session.")
+                            .font(.subheadline).foregroundStyle(.secondary)
                     }
-                    TreatJarView()
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding(16)
+                TimelineView(.periodic(from: .now, by: 0.25)) { context in
+                    PorkScreen(now: context.date)
+                }
+                TreatJarView()
             }
-            .background(Color(.systemGroupedBackground))
-            .navigationTitle("⏱ Focus clock")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { Button("Done") { dismiss() } }
+            .padding(16)
         }
+        .background(Color(.systemGroupedBackground))
     }
 }
 

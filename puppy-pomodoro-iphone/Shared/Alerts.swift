@@ -112,11 +112,11 @@ enum Alerts {
         UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: ["pork.write"])
     }
 
-    /// 15 minutes before each of today's events: where you should be.
+    /// 15 minutes before each event (today and tomorrow): where you should be.
     static func scheduleEvents(_ events: [(title: String, start: Date, location: String?)], now: Date = Date()) {
         let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: (0..<12).map { "pork.event.\($0)" })
-        for (i, e) in events.filter({ $0.start.addingTimeInterval(-15 * 60) > now }).prefix(12).enumerated() {
+        center.removePendingNotificationRequests(withIdentifiers: (0..<40).map { "pork.event.\($0)" })
+        for (i, e) in events.filter({ $0.start.addingTimeInterval(-15 * 60) > now }).prefix(40).enumerated() {
             let content = UNMutableNotificationContent()
             content.title = "📅 \(e.title) at \(Dur.clock(e.start))"
             content.body = (e.location.map { "📍 \($0) · " } ?? "") + "In 15 minutes."

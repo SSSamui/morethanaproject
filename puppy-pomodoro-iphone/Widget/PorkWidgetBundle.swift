@@ -11,5 +11,6 @@ struct PorkWidgetBundle: WidgetBundle {
         PorkPlanWidget()
         PorkDumpWidget()
         PorkQuestionWidget()
+        PorkTrackerWidget()
     }
 }
