@@ -63,8 +63,8 @@ enum Gate {
         get {
             guard let data = d.data(forKey: "gateApps"),
                   let sel = try? JSONDecoder().decode(FamilyActivitySelection.self, from: data)
-            else { return FamilyActivitySelection() }
-            return sel
+            else { return .wholeCategories() }
+            return .wholeCategories(sel)
         }
         set {
             if let data = try? JSONEncoder().encode(newValue) { d.set(data, forKey: "gateApps") }
@@ -152,5 +152,19 @@ enum Gate {
     static func stop() {
         store.clearAllSettings()
         DeviceActivityCenter().stopMonitoring([backupActivity, dayActivity])
+    }
+}
+
+extension FamilyActivitySelection {
+    /// A selection where ticking a whole category (like Education) counts
+    /// every app in it, not just the category's name.
+    static func wholeCategories(_ old: FamilyActivitySelection? = nil) -> FamilyActivitySelection {
+        var s = FamilyActivitySelection(includeEntireCategory: true)
+        if let old {
+            s.applicationTokens = old.applicationTokens
+            s.categoryTokens = old.categoryTokens
+            s.webDomainTokens = old.webDomainTokens
+        }
+        return s
     }
 }

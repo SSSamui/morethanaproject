@@ -33,11 +33,18 @@ struct SettingsView: View {
                         ForEach(DiaryLevel.all, id: \.self) { Text(DiaryLevel.title($0)).tag($0) }
                     }
                     Toggle("Skip today", isOn: $skipToday)
+                    Button("Test it: ask on the next app I open") {
+                        gate.on = true
+                        save()
+                        Gate.arm()
+                        dismiss()
+                    }
+                    .disabled(!allowed)
                     if let error { Text(error).font(.footnote).foregroundStyle(.red) }
                 } header: {
                     Text("🔒 Unlock check and diary")
                 } footer: {
-                    Text("When you open an app, Pork's screen asks for a photo or a sentence first. It goes in your diary with the time, then your apps open. “Not now” always lets you in. Tap “Choose apps that never ask” and pick **Puppy Pomodoro** (so Pork can open), Messages, Maps, Wallet, Camera, your authenticator and banking apps. Phone and Settings never ask.")
+                    Text("When you open an app, Pork's screen asks for a photo or a sentence first. It goes in your diary with the time, then your apps open. “Not now” always lets you in. Tap “Choose apps that never ask” and pick **Puppy Pomodoro** (so Pork can open), Messages, Maps, Wallet, Camera, your authenticator and banking apps. Ticking a whole category (like Education) counts every app in it. Phone and Settings never ask.")
                 }
 
                 Section {

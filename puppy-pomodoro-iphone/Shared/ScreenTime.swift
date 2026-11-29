@@ -28,8 +28,8 @@ enum ScreenTime {
         get {
             guard let data = PorkStore.defaults.data(forKey: "focusApps"),
                   let sel = try? JSONDecoder().decode(FamilyActivitySelection.self, from: data)
-            else { return FamilyActivitySelection() }
-            return sel
+            else { return .wholeCategories() }
+            return .wholeCategories(sel)
         }
         set {
             if let data = try? JSONEncoder().encode(newValue) {

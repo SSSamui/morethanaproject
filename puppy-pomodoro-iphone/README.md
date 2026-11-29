@@ -2,7 +2,7 @@
 
 Pork, a fluffy white dog with gray ears and a navy harness, helps you see your day: what to do, where to be, where your time goes, and what's on your mind.
 
-**Version 6.0.0** · needs iOS 17 or newer, a Mac with Xcode 16 or newer, and a paid Apple Developer account (for Screen Time). Every version is also saved as its own zip in [`../puppy-pomodoro-iphone-versions`](../puppy-pomodoro-iphone-versions).
+**Version 6.0.1** · needs iOS 17 or newer, a Mac with Xcode 16 or newer, and a paid Apple Developer account (for Screen Time). Every version is also saved as its own zip in [`../puppy-pomodoro-iphone-versions`](../puppy-pomodoro-iphone-versions).
 
 ## The three tabs
 
@@ -42,8 +42,8 @@ The morning promise (play-time target), bedtime and sleep countdowns, the sleep 
 ## Install on your iPhone (step by step)
 
 ### 1. Get the code on your Mac
-1. Open [`puppy-pomodoro-iphone-versions`](../puppy-pomodoro-iphone-versions) on GitHub, click `puppy-pomodoro-iphone-v6.0.0.zip`, then **Download raw file** (the ⬇ button).
-2. Double-click the zip in Downloads. You get a folder **puppy-pomodoro-iphone-v6.0.0**.
+1. Open [`puppy-pomodoro-iphone-versions`](../puppy-pomodoro-iphone-versions) on GitHub, click `puppy-pomodoro-iphone-v6.0.1.zip`, then **Download raw file** (the ⬇ button).
+2. Double-click the zip in Downloads. You get a folder **puppy-pomodoro-iphone-v6.0.1**.
 
 ### 2. Open it and pick your team
 1. Double-click **PuppyPomodoro.xcodeproj** in that folder.
@@ -57,8 +57,8 @@ The morning promise (play-time target), bedtime and sleep countdowns, the sleep 
 ### 4. Set it up on the iPhone (about 2 minutes)
 1. Open **Puppy Pomodoro**, tap **Allow** for notifications.
 2. **Reminder** tab: tap **Allow Reminders & Calendar**.
-3. **Tracker** tab: tap **Allow Screen Time** and confirm with Face ID.
-4. ⚙︎ (top right) → **Choose apps that never ask…** → pick **Puppy Pomodoro** first (use the search box), then Messages, Maps, Wallet, Camera, your authenticator and banking apps → **Done**.
+3. **Tracker** tab: tap **Allow Screen Time** and confirm with Face ID. Also in the iPhone's **Settings → Screen Time**, turn on **App & Website Activity** (the tracker needs it).
+4. ⚙︎ (top right) → **Choose apps that never ask…** → pick **Puppy Pomodoro** first (use the search box), then Messages, and whole categories if you like (ticking Education counts every app in it), Maps, Wallet, Camera, your authenticator and banking apps → **Done**.
 5. ⚙︎ → **Choose focus apps…** → your school and work apps (Outlook, Canvas, Kindle, Notion, Slack, Gmail, Google Calendar, Claude…) → **Done**. They show green in the tracker.
 6. ⚙︎ → turn on **Ask when I open an app**. Optional: pick **Pork's album in Photos** (make an album called **Pork** with his photos). Tap **Done**.
 
