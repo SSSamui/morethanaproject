@@ -2,7 +2,7 @@
 
 Pork, a fluffy white dog with gray ears and a navy harness, helps you see your day: what to do, where to be, where your time goes, and what's on your mind.
 
-**Version 6.0.1** · needs iOS 17 or newer, a Mac with Xcode 16 or newer, and a paid Apple Developer account (for Screen Time). Every version is also saved as its own zip in [`../puppy-pomodoro-iphone-versions`](../puppy-pomodoro-iphone-versions).
+**Version 6.1.0** · needs iOS 17 or newer, a Mac with Xcode 16 or newer, and a paid Apple Developer account (for Screen Time). Every version is also saved as its own zip in [`../puppy-pomodoro-iphone-versions`](../puppy-pomodoro-iphone-versions).
 
 ## The three tabs
 
@@ -22,13 +22,14 @@ Pork, a fluffy white dog with gray ears and a navy harness, helps you see your d
 ### 📔 Diary (the unlock check)
 - **When you open an app, Pork's screen asks first**: *"Hi! Pork wants to hear from you 🐾 Take a photo or write Pork one sentence."*
   1. Tap **✏️ Write to Pork**. A notification appears at the top of the screen (Apple doesn't let this screen open an app itself).
-  2. Tap the notification. Pork's diary box opens with the keyboard ready and a small question (*"What are you about to do?"*, *"How's your energy?"*…).
-  3. Write anything (even "ok") or take a photo, tap **Save 🐾**. One of Pork's photos says thank you, and your apps open.
+  2. Tap the notification. Pork's diary box opens with the keyboard ready and a question, mostly about feelings (*"I feel… because…"*, *"My energy is… because…"*; 3 of every 4 questions).
+  3. Tap a feeling (😴 tired) to start the sentence for you (*"I feel tired because "*), or tap **🎤 Talk instead of typing** and say it. Write anything (even "ok") or take a photo, tap **Save 🐾**. One of Pork's photos says thank you, and your apps open.
 - **"Not now"** on Pork's screen or in the box always lets you straight in. It's saved as *⏭ skipped* with the time, no guilt.
 - **Every entry gets the date and time automatically**: when the check started (you picked up the phone and opened an app).
 - **It asks again every time you pick up the phone**: Pork notices when you lock the phone. Locked for more than **1 minute** → the next app you open asks again (back within a minute, e.g. the screen timed out while reading: no new check). If iOS closed Pork in the background, the check comes back after **20 minutes** anyway.
 - **Never asks**: the apps you pick in Settings (Puppy Pomodoro, Messages, Maps, Wallet, Camera, your authenticator and banking apps…), plus Phone and Settings. Checking the time, the Lock Screen, notifications and widgets never ask either.
 - **Skip today** (Settings) turns it off until midnight.
+- **🐾 Pork's question on the Lock Screen**: add the **Pork's question** widget under the clock and you see this hour's question the moment you pick up the phone. Tap it to answer.
 - **The Diary tab**: every day newest first, each entry with its time; *"🐾 5 of the last 7 days"* (missing a day never resets anything: *"welcome back"*); *"One week ago you wrote…"*; *"This week: 41 pick-ups · most around 11 pm"*.
 - **Levels** (Settings → What Pork asks): 1 a photo or one sentence (now) → 2 one sentence → 3 how you feel + one sentence → 4 a short paragraph. You choose when; after 7 days in a row Pork only suggests the next level. Going back is one tap.
 - **Where it's saved**: inside the app, and a readable copy in the **Files** app: one file per day (`2026-11-26.md`) and a Photos folder, in **On My iPhone → Puppy Pomodoro → Pork Diary**. Turn on iCloud for the app (optional, below) and the copy goes to **iCloud Drive → Pork Diary** instead, where it survives deleting the app and shows on your Mac.
@@ -42,8 +43,8 @@ The morning promise (play-time target), bedtime and sleep countdowns, the sleep 
 ## Install on your iPhone (step by step)
 
 ### 1. Get the code on your Mac
-1. Open [`puppy-pomodoro-iphone-versions`](../puppy-pomodoro-iphone-versions) on GitHub, click `puppy-pomodoro-iphone-v6.0.1.zip`, then **Download raw file** (the ⬇ button).
-2. Double-click the zip in Downloads. You get a folder **puppy-pomodoro-iphone-v6.0.1**.
+1. Open [`puppy-pomodoro-iphone-versions`](../puppy-pomodoro-iphone-versions) on GitHub, click `puppy-pomodoro-iphone-v6.1.0.zip`, then **Download raw file** (the ⬇ button).
+2. Double-click the zip in Downloads. You get a folder **puppy-pomodoro-iphone-v6.1.0**.
 
 ### 2. Open it and pick your team
 1. Double-click **PuppyPomodoro.xcodeproj** in that folder.
@@ -70,7 +71,7 @@ The check starts after the next time you lock the phone.
 3. Press ▶ again. New diary days now go to **iCloud Drive → Pork Diary**.
 
 ### 6. Widgets
-- **Lock Screen**: touch and hold the Lock Screen → **Customize** → **Lock Screen** → tap the area under the clock → **Puppy Pomodoro** → **Pork's plan** (next event + to-dos). Add **💭 Tell Pork** too if you like.
+- **Lock Screen**: touch and hold the Lock Screen → **Customize** → **Lock Screen** → tap the area under the clock → **Puppy Pomodoro** → **Pork's question** (tap it to answer) and **Pork's plan** (next event + to-dos). Add **💭 Tell Pork** too if you like.
 - **Home Screen**: touch and hold → **Edit** → **Add Widget** → **Puppy Pomodoro**.
 - Your installed app keeps working for 1 year with the paid account; then press ▶ in Xcode again.
 
@@ -81,7 +82,8 @@ The check starts after the next time you lock the phone.
 - **⏱ Focus clock**: focus / break / bonus minutes, scratching sound, pause on lock, focus sites.
 
 ## Not possible on iPhone (Apple doesn't allow it)
-- No app can appear at the moment you unlock the phone; Pork's screen appears when you open an app.
+- No app can appear at the moment you unlock the phone; Pork's screen appears when you open an app. The Lock Screen widget shows Pork's question, but you can't type into a widget.
+- No app can show anything on top of another app, so the time in an app can't sit on top of it. Your time per app is in the Tracker tab.
 - Pork's screen can't have a text box or a camera and can't open Pork itself, so it sends a notification you tap.
 - iPhone apps aren't told when the phone locks; Pork stays awake with silent audio to notice it (your music keeps playing). If iOS closes Pork anyway, the 20-minute backup takes over.
 - Apple's Journal and Notes apps don't let other apps write into them, so the diary lives in Pork and in Files.

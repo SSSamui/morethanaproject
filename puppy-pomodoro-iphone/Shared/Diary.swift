@@ -145,21 +145,44 @@ enum DiaryLevel {
 
     static let feelings = ["😄 great", "🙂 good", "😐 okay", "😴 tired", "😟 worried", "😤 annoyed", "😢 sad"]
 
-    /// A different small question each time, so it doesn't get boring.
-    static let prompts = [
-        "What are you about to do?",
-        "What's one thing you saw today?",
-        "How's your energy right now?",
-        "What's on your mind?",
-        "What did you just finish?",
-        "What's one thing you're looking forward to?",
-        "Where are you right now?",
-        "What would make the next hour good?",
-        "Who did you talk to today?",
-        "What's bugging you a little?",
-        "What did you eat last?",
-        "What's one small win from today?"
+    /// Feelings first: 3 of every 4 questions are about how you feel.
+    static let feelingPrompts = [
+        "I feel… because…",
+        "Right now I feel… because…",
+        "Something that made me feel good today…",
+        "I'm feeling… and what I need is…",
+        "My energy is… because…",
+        "Something that's bugging me a little…",
+        "Today I'm grateful for…",
+        "I'm proud that…",
+        "What's worrying me right now…",
+        "Something I wish someone knew right now…",
+        "I felt… when…",
+        "The best part of today so far…"
     ]
+    static let otherPrompts = [
+        "What are you about to do?",
+        "What's one small win from today?",
+        "Where are you right now?",
+        "What would make the next hour good?"
+    ]
+    static var prompts: [String] {
+        var out: [String] = []
+        for (i, p) in feelingPrompts.enumerated() {
+            out.append(p)
+            if i % 3 == 2 { out.append(otherPrompts[(i / 3) % otherPrompts.count]) }
+        }
+        return out
+    }
+
+    /// The question for this hour (the same one on the Lock Screen widget and in the diary box).
+    static func prompt(at date: Date) -> String { prompt(Int(date.timeIntervalSince1970 / 3600)) }
+
+    /// "😴 tired" → "I feel tired because "
+    static func starter(_ feeling: String) -> String {
+        let word = feeling.split(separator: " ").dropFirst().joined(separator: " ")
+        return "I feel \(word) because "
+    }
 
     static func prompt(_ seed: Int) -> String { prompts[abs(seed) % prompts.count] }
 }

@@ -18,7 +18,8 @@ struct WriteView: View {
     @State private var savedAt: Date?
     @State private var reward: UIImage?
     @State private var appeared = Date()
-    @State private var prompt = DiaryLevel.prompt(Int(Date().timeIntervalSince1970 / 60))
+    @State private var prompt = DiaryLevel.prompt(at: Date())
+    @StateObject private var dictation = Dictation()
     @FocusState private var typing: Bool
 
     private var level: Int { Gate.settings.level }
@@ -56,6 +57,7 @@ struct WriteView: View {
             appeared = Date()
             typing = true
         }
+        .onDisappear { dictation.stop() }
     }
 
     private var form: some View {
@@ -71,10 +73,17 @@ struct WriteView: View {
                 }
                 Text(prompt).font(.title3.weight(.semibold))
 
-                if level == 3 {
-                    Text("How do you feel?").font(.subheadline.weight(.semibold))
-                    FlowChips(items: DiaryLevel.feelings, selected: $mood)
-                }
+                Text(level == 3 ? "How do you feel?" : "Tap one to start, or just write:")
+                    .font(.subheadline.weight(.semibold))
+                FlowChips(items: DiaryLevel.feelings, selected: $mood)
+                    .onChange(of: mood) { _, feeling in
+                        guard let feeling else { return }
+                        // "I feel tired because " — then you finish the sentence.
+                        if text.isEmpty || text.hasPrefix("I feel ") {
+                            text = DiaryLevel.starter(feeling)
+                        }
+                        typing = true
+                    }
 
                 if let photo {
                     Image(uiImage: photo).resizable().scaledToFit()
@@ -88,13 +97,27 @@ struct WriteView: View {
                         }
                 }
 
-                TextField(level == 4 ? "A few sentences…" : "One sentence…", text: $text, axis: .vertical)
+                TextField(level == 4 ? "I feel… because… (a few sentences)" : "I feel… because…", text: $text, axis: .vertical)
                     .lineLimit(level == 4 ? 4...10 : 2...6)
                     .font(.body)
                     .padding(12)
                     .background(Color.white, in: RoundedRectangle(cornerRadius: 12))
                     .focused($typing)
                     .submitLabel(.done)
+
+                Button { dictation.toggle(current: text) { text = $0 } } label: {
+                    Label(dictation.on ? "Stop talking" : "🎤 Talk instead of typing",
+                          systemImage: dictation.on ? "stop.circle.fill" : "mic.fill")
+                        .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 4)
+                }
+                .buttonStyle(.bordered)
+                .tint(dictation.on ? Color.red : Color.porkFocus)
+                if dictation.on {
+                    Text("Listening… say it, then tap Stop.").font(.caption).foregroundStyle(.secondary)
+                }
+                if let problem = dictation.problem {
+                    Text(problem).font(.caption).foregroundStyle(.red)
+                }
 
                 if level == 4 {
                     let n = DiaryLevel.words(text)
@@ -110,7 +133,7 @@ struct WriteView: View {
                         .buttonStyle(.bordered).tint(.porkFocus)
                     }
                     Spacer()
-                    Button { prompt = DiaryLevel.prompt(Int.random(in: 0...999)) } label: {
+                    Button { prompt = DiaryLevel.prompt(Int.random(in: 0...9999)) } label: {
                         Label("Another question", systemImage: "arrow.triangle.2.circlepath")
                     }
                     .font(.footnote).buttonStyle(.borderless)
@@ -159,10 +182,11 @@ struct WriteView: View {
 
     private func save() {
         guard canSave else { return }
+        dictation.stop()
         let now = Date()
         var entry = DiaryEntry(started: started, saved: now, kind: photo == nil ? .text : .photo,
                                text: text.trimmingCharacters(in: .whitespacesAndNewlines),
-                               mood: level == 3 ? mood : nil, prompt: prompt, level: level)
+                               mood: mood, prompt: prompt, level: level)
         if let photo, let jpeg = photo.shrunk(to: 1600).jpegData(compressionQuality: 0.75) {
             entry.photo = Diary.savePhoto(jpeg, at: started)
         }

@@ -10,5 +10,6 @@ struct PorkWidgetBundle: WidgetBundle {
         PorkLiveActivity()
         PorkPlanWidget()
         PorkDumpWidget()
+        PorkQuestionWidget()
     }
 }

@@ -18,6 +18,10 @@
 	<string>After you write in Pork's diary, one of Pork's photos from the album you pick says thank you.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Take a photo for Pork's diary instead of writing a sentence.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Talk instead of typing in Pork's diary.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>What you say turns into text in Pork's diary.</string>
 	<key>UIFileSharingEnabled</key>
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
